@@ -25,7 +25,10 @@ FROM base as build
 
 COPY ./requirements/precompile.txt /
 
-RUN apt-get update && \
+RUN echo "deb http://archive.debian.org/debian bullseye main contrib non-free" > /etc/apt/sources.list && \
+    echo "deb http://archive.debian.org/debian bullseye-updates main contrib non-free" >> /etc/apt/sources.list && \
+    echo "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20260903T220410Z bullseye-security main contrib non-free" >> /etc/apt/sources.list && \
+    apt-get update && \
     apt-get install -y \
         zlib1g-dev \
         libpq-dev \
@@ -48,6 +51,9 @@ RUN groupadd -g ${uid} ${username} && \
     mkdir /var/run/supervisor /var/log/django && \
     chown ${username}:${username} /var/run/supervisor && \
     chown ${username}:${username} /var/log/django && \
+    echo "deb http://archive.debian.org/debian bullseye main contrib non-free" > /etc/apt/sources.list && \
+    echo "deb http://archive.debian.org/debian bullseye-updates main contrib non-free" >> /etc/apt/sources.list && \
+    echo "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20260903T220410Z bullseye-security main contrib non-free" >> /etc/apt/sources.list && \
     apt-get update && \
     apt-get install -y \
         libaio1 \

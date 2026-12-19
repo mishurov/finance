@@ -19,7 +19,7 @@ version: '3.9'
 x-env: &oracle_env
   - LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/oracle/client
   - DEBUG=true
-  - LOCAL_DB=false
+  - LOCAL_DB=true
   - MEMCACHED=false
 
 x-secrets: &django_secrets
@@ -76,7 +76,7 @@ services:
 
   es:
     container_name: finance_elastic
-    image: docker.io/elasticsearch:7.17.4
+    image: docker.io/elasticsearch:7.17.26
     environment:
       - discovery.type=single-node
       - logger.level=WARN
